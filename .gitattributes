@@ -1,9 +1,16 @@
-# Treat all HTML files as documentation (hidden from language stats)
-*.html linguist-documentation
-
-# Alternatively, tell GitHub to ignore a specific folder (like templates)
-templates/* linguist-vendored
-static/* linguist-vendored
-
-# Explicitly ensure Python is counted
+# 1. Prioritize Python
 *.py linguist-detectable
+*.py linguist-language=Python
+
+# 2. Reduce the weight of JavaScript (The "Frontend" stuff)
+# This keeps it in the bar but makes Python the leader
+*.js linguist-vendored
+*.jsx linguist-vendored
+
+# 3. Reduce the weight of HTML and CSS
+*.html linguist-vendored
+*.css linguist-vendored
+
+# 4. Ignore common non-logic files (Optional but helpful)
+*.json linguist-documentation
+*.md linguist-documentation
