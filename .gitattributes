@@ -1,0 +1,9 @@
+# Treat all HTML files as documentation (hidden from language stats)
+*.html linguist-documentation
+
+# Alternatively, tell GitHub to ignore a specific folder (like templates)
+templates/* linguist-vendored
+static/* linguist-vendored
+
+# Explicitly ensure Python is counted
+*.py linguist-detectable
